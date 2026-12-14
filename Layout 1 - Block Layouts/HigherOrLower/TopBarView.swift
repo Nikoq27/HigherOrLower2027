@@ -15,8 +15,27 @@ struct TopBarView: View {
         VStack {
 
             // Build the screen here.
-            Text("Challenge 5")
-
+            
+            HStack{
+                Text("Higher or Lower")
+                    .padding()
+                    .font(.system(size: 16))
+                
+                Spacer()
+                
+                Text("Score: 0")
+                    .padding()
+                    .font(.system(size: 16))
+            }
+            
+            Spacer()
+            
+            Button("New Game"){
+                // Starts the New game
+                
+            }
+            .padding()
+                
         }
         .frame(width: 400, height: 300)
     }
