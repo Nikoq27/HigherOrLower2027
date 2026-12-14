@@ -15,7 +15,19 @@ struct CardFaceView: View {
         VStack {
 
             // Build the screen here.
-            Text("Challenge 2")
+            Text("7")
+                .foregroundStyle(.black)
+                .font(.system(size: 80))
+                .font(.largeTitle)
+                .background(
+                    RoundedRectangle(cornerRadius: 20)
+                        .frame(width: 120, height: 180)
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
+                )
+            
+            
+            Text("The card showing now")
+                .padding(.top)
 
         }
         .frame(width: 400, height: 300)
