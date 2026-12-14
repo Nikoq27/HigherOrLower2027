@@ -15,19 +15,20 @@ struct CardFaceView: View {
         VStack {
 
             // Build the screen here.
-            Text("7")
-                .foregroundStyle(.black)
-                .font(.system(size: 80))
-                .font(.largeTitle)
-                .background(
-                    RoundedRectangle(cornerRadius: 20)
-                        .frame(width: 120, height: 180)
-                        .clipShape(RoundedRectangle(cornerRadius: 16))
-                )
+            RoundedRectangle(cornerRadius: 20)
+                .frame(width: 120, height: 180)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .overlay {
+                    Text("7")
+                        .foregroundStyle(.black)
+                        .font(.system(size: 80))
+                        .font(.largeTitle)
+
+                }
             
             
             Text("The card showing now")
-                .padding(.top)
+//                .padding(.top)
 
         }
         .frame(width: 400, height: 300)
