@@ -15,7 +15,24 @@ struct GuessButtonsView: View {
         VStack {
 
             // Build the screen here.
-            Text("Challenge 3")
+           Text("Will the next card be higher or lower?")
+            
+            HStack{
+                
+                Button("Higher"){
+                    // Says that the next card will be higher
+                }
+                .buttonStyle(.borderedProminent)
+
+                
+                
+                Button("Lower"){
+                    // Says that the next card will be lower
+                }
+                .buttonStyle(.borderedProminent)
+
+
+            }
 
         }
         .frame(width: 400, height: 300)
