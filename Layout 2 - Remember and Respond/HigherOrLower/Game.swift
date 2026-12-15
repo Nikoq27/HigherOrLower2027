@@ -30,5 +30,22 @@ struct Game {
     // Tells the player whether or not they got the guess right or wrong
     var statement: String
     
+    // Gives the next card of the player
+    var nextCard: Int {
+                
+        if position == cards.count {
+            
+            return 0
+        } else {
+            return cards[position + 1]
+        }
+    }
+    
+    // Gives the current card of the player
+    var currentCard: Int {
+        
+        return cards[position]
+    }
+    
     
 }

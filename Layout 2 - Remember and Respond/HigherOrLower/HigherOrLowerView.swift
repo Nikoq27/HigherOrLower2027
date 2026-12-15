@@ -24,6 +24,7 @@ struct HigherOrLowerView: View {
     let gameOverMessage: String = "The game is over!"
     
     
+    
 // Defines what shows up in the UI
     var body: some View {
         VStack(spacing: 20) {
@@ -108,20 +109,16 @@ struct HigherOrLowerView: View {
      
     // Runs when the player clicks Higher.
     func guessHigher() {
-        let nextCard: Int = game.cards[game.position + 1]
-        let currentCard: Int = game.cards[game.position]
         // Add one to the score if the guess was right.
         
-        
-        
-        if nextCard > currentCard {
+        if game.nextCard > game.currentCard {
             
             game.score += 1
             
-            game.statement = "You are right! \(nextCard) is greater than \(currentCard)"
+            game.statement = "You are right! \(game.nextCard) is greater than \(game.currentCard)"
         } else {
             
-            game.statement = "You are wrong... \(nextCard) is smaller than \(currentCard)"
+            game.statement = "You are wrong... \(game.nextCard) is smaller than \(game.currentCard)"
         }
         // Flips to the next card
         game.position += 1
@@ -129,19 +126,18 @@ struct HigherOrLowerView: View {
      
     // Runs when the player clicks Lower.
     func guessLower() {
-        let nextCard: Int = game.cards[game.position + 1]
-        let currentCard: Int = game.cards[game.position]
+
         // Add one to the score if the guess was right.
 
-        if nextCard < currentCard {
+        if game.nextCard < game.currentCard {
             
             game.score += 1
             
-            game.statement = "You are right! \(nextCard) is smaller than \(currentCard)"
+            game.statement = "You are right! \(game.nextCard) is smaller than \(game.currentCard)"
 
         } else {
             
-            game.statement = "You are wrong... \(nextCard) is greater than \(currentCard)"
+            game.statement = "You are wrong... \(game.nextCard) is greater than \(game.currentCard)"
         }
         // Flips to the next card
         game.position += 1
