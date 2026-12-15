@@ -27,5 +27,8 @@ struct Game {
     // The message that is broadcasted to the players
     var message: String
     
+    // Tells the player whether or not they got the guess right or wrong
+    var statement: String
+    
     
 }
