@@ -54,25 +54,24 @@ struct HigherOrLowerView: View {
             // The two guesses, side by side.
             HStack {
                 Button("Higher") {
-
-                    // Flips to the next card
-                    game.position += 1
                     
                     // Checks if they played the last card
                     reachedLastCard()
+                    
+                    // Add one to the score if the guess was right.
+                    guessHigher()
                      
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(game.position == game.cards.count - 1)
 
                 Button("Lower") {
-                   
-                    // Flips to the next card
-                    game.position += 1
-                    
                     
                     // Checks if they played the last card
                     reachedLastCard()
+                    
+                    // Add one to the score if the guess was right.
+                    guessLower()
 
                 }
                 .buttonStyle(.borderedProminent)
@@ -85,6 +84,8 @@ struct HigherOrLowerView: View {
         .frame(width: 420, height: 480)
     }
     
+    // MARK: - Functions
+    
     func reachedLastCard() {
         
         // Checks if they played the last card
@@ -93,6 +94,36 @@ struct HigherOrLowerView: View {
             
             game.message = "You reached the last card!"
         }
+    }
+
+     
+    // Runs when the player clicks Higher.
+    func guessHigher() {
+        let nextCard: Int = game.cards[game.position + 1]
+        // Add one to the score if the guess was right.
+        
+        
+        
+        if nextCard > game.cards[game.position] {
+            
+            game.score += 1
+            
+        }
+        // Flips to the next card
+        game.position += 1
+    }
+     
+    // Runs when the player clicks Lower.
+    func guessLower() {
+        let nextCard: Int = game.cards[game.position + 1]
+        // Add one to the score if the guess was right.
+
+        if nextCard < game.cards[game.position] {
+            
+            game.score += 1
+        }
+        // Flips to the next card
+        game.position += 1
     }
     
     
