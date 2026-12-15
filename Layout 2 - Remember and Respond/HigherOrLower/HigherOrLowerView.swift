@@ -10,23 +10,36 @@ import SwiftUI
 struct HigherOrLowerView: View {
 
     // MARK: - Computed properties
-
+    
+    // MARK: - Stored properties
+    
+    // To keep track of the score, and other things
+    @State var game: Game = Game(
+        cards: [7, 3, 9, 8, 4, 2, 10, 1, 5, 11],
+        position: 0,
+        score: 0,
+        message: "Will the next card be higher or lower?"
+    )
+    
+    
+// Defines what shows up in the UI
     var body: some View {
         VStack(spacing: 20) {
+            
 
             // The title and the score, pushed apart.
             HStack {
-                Text("Higher or Lower")
+                Text("Higher or lower")
                     .font(.title2)
                 Spacer()
-                Text("Score: 0")
+                Text("Score: \(game.score)")
                     .font(.title2)
             }
 
             Spacer()
 
             // The card showing now.
-            Text("7")
+            Text("\(game.cards[game.position])")
                 .font(.system(size: 80))
                 .foregroundStyle(Color.black)
                 .frame(width: 120, height: 180)
@@ -34,27 +47,56 @@ struct HigherOrLowerView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 16))
 
             // A message for the player.
-            Text("Will the next card be higher or lower?")
+            Text(game.message)
 
             Spacer()
 
             // The two guesses, side by side.
             HStack {
                 Button("Higher") {
-                    // Nothing happens yet.
+
+                    // Flips to the next card
+                    game.position += 1
+                    
+                    // Checks if they played the last card
+                    reachedLastCard()
+                     
                 }
                 .buttonStyle(.borderedProminent)
+                .disabled(game.position == game.cards.count - 1)
 
                 Button("Lower") {
-                    // Nothing happens yet.
+                   
+                    // Flips to the next card
+                    game.position += 1
+                    
+                    
+                    // Checks if they played the last card
+                    reachedLastCard()
+
                 }
                 .buttonStyle(.borderedProminent)
+                .disabled(game.position == game.cards.count - 1)
+
             }
 
         }
         .padding()
         .frame(width: 420, height: 480)
     }
+    
+    func reachedLastCard() {
+        
+        // Checks if they played the last card
+        
+        if game.cards.count - 1 == game.position {
+            
+            game.message = "You reached the last card!"
+        }
+    }
+    
+    
+    
 }
 
 #Preview {
