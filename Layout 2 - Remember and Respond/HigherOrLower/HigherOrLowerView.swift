@@ -8,8 +8,6 @@
 import SwiftUI
 
 struct HigherOrLowerView: View {
-
-    // MARK: - Computed properties
     
     // MARK: - Stored properties
     
@@ -21,9 +19,19 @@ struct HigherOrLowerView: View {
         message: "Will the next card be higher or lower?",
         statement: ""
     )
-    let gameOverMessage: String = "The game is over!"
     
+    // MARK: - Computed properties
     
+    // A hint: how many cards in the deck are higher than the current one
+    
+    var higherHint: String {
+        let higher: Int = higherCount(
+            cards:game.cards,
+            current: game.currentCard,
+            position: game.position
+        )
+        return "There are \(higher) higher cards above this one!"
+    }
     
 // Defines what shows up in the UI
     var body: some View {
@@ -40,6 +48,8 @@ struct HigherOrLowerView: View {
             }
 
             Spacer()
+            
+            Text(game.message)
 
             // The card showing now.
             Text("\(game.cards[game.position])")
@@ -50,12 +60,9 @@ struct HigherOrLowerView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 16))
 
             // A message for the player.
-            Text(game.message)
-            
             Text(game.statement)
             
-            Text(gameOverMessage)
-                .opacity(game.cards.count - 1 != game.position ? 0 : 1)
+            Text(higherHint)
 
             Spacer()
 
@@ -100,7 +107,7 @@ struct HigherOrLowerView: View {
         
         if game.cards.count - 1 == game.position {
             
-            game.message = "You reached the last card!"
+            game.message = "The game is over! You reached the last card!"
             
             
         }
