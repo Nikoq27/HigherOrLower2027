@@ -33,6 +33,15 @@ struct HigherOrLowerView: View {
         return "There are \(higher) higher cards above this one!"
     }
     
+    var lowerHint: String {
+        let lower: Int = lowerCount(
+            cards:game.cards,
+            current: game.currentCard,
+            position: game.position
+        )
+        return "There are \(lower) lower cards above this one!"
+    }
+    
 // Defines what shows up in the UI
     var body: some View {
         VStack(spacing: 20) {
@@ -63,6 +72,8 @@ struct HigherOrLowerView: View {
             Text(game.statement)
             
             Text(higherHint)
+            
+            Text(lowerHint)
 
             Spacer()
 
